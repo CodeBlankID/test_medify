@@ -10,4 +10,9 @@ class MasterItem extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    
+  function kategoriItem() {
+        return $this->belongsToMany(MasterItem::class,"master_kategori_items");
+    }
 }
+

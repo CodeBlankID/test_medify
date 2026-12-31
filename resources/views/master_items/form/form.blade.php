@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -11,6 +11,16 @@
         <label>Nama</label>
         <input type="text" class="form-control" name="nama" required  value="{{$item->nama ?? ''}}">
     </div>
+    <div class="form-group">
+        <label>Kategori</label>
+        <select name="kategori"  class="form-select">
+             @foreach ($kategori_item as $data_kategori)
+            <option value="{{$data_kategori->kode_kategori_item ?? ''}}">{{ $data_kategori->nama_kategori_item  }}</option>
+        @endforeach            
+        </select>
+       
+        
+    </div>
 
     <div class="form-group">
         <label>Harga Beli</label>
@@ -21,6 +31,7 @@
         <label>Laba (dalam persen)</label>
         <input type="number" class="form-control" name="laba" required  value="{{$item->laba ?? ''}}">
     </div>
+   
 
     @php $selected = $item->supplier ?? ''; @endphp
     <div class="form-group">
@@ -48,6 +59,10 @@
         </select>
     </div>
 
+     <div class="form-group">
+        <label for="formFile" class="form-label">Upload Foto</label>
+        <input class="form-control" type="file" name="upload-foto" id="formFile" accept="image/jpeg,image/gif,image/png">
+    </div>
     <button class="btn btn-primary mt-3">Submit</button>
 
 </form>

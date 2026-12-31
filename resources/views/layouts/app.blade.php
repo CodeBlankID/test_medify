@@ -32,7 +32,12 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{{ url("master-items") }}">Master Item</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{{ url("kategori-items") }}">Kategori Item</a>
+                        </li>
                     </ul>
 
                     <!-- Right Side Of Navbar -->

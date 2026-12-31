@@ -17,10 +17,12 @@ return new class extends Migration
             $table->id();
             $table->string('kode');
             $table->string('nama');
+            $table->string('kategori');
             $table->integer('harga_beli');
             $table->integer('laba');
             $table->string('supplier');
             $table->string('jenis');
+            $table->string('foto',255)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

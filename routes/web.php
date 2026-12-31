@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KategoriItemController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,3 +32,11 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+
+Route::get('/kategori-items', [KategoriItemController::class, 'index']);
+Route::get('/kategori-items/search', [KategoriItemController::class, 'search']);
+Route::get('/kategori-items/form/{method}/{id?}', [KategoriItemController::class, 'formView']);
+Route::post('/kategori-items/form/{method}/{id?}', [KategoriItemController::class, 'formSubmit']);
+Route::get('/kategori-items/view/{kode}', [KategoriItemController::class, 'singleView']);
+Route::get('/kategori-items/delete/{id}', [KategoriItemController::class, 'delete']);

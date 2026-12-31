@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriItem;
 use App\Models\MasterItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MasterItemsController extends Controller
 {
@@ -23,11 +26,11 @@ class MasterItemsController extends Controller
 
         if (!empty($kode)) $data_search = $data_search->where('kode', $kode);
         if (!empty($nama)) $data_search = $data_search->where('nama', 'LIKE', '%' . $nama . '%');
-        if (!empty($hargamin)) $data_search = $data_search->where('harga_beli', '>=', $hargamin)->where('harga_beli', '<=', $hargamax);
-
-        $data_search = $data_search->select('kode', 'nama', 'jenis', 'harga_beli', 'laba', 'supplier')->orderBy('id')->get();
-
-
+        if (!empty($hargamin)) $data_search = $data_search->where('harga_beli', '>=', $hargamin);
+         if (!empty($hargamax)) $data_search = $data_search->where('harga_beli', '<=', $hargamax);
+        $data_search->join("kategori_items","kode_kategori_item","=","kategori");
+        $data_search = $data_search->select('kode', 'nama',"nama_kategori_item", 'jenis', 'harga_beli', 'laba', 'supplier')->orderBy('master_items.id')->get();
+    
         return json_encode([
             'status' => 200,
             'data' => $data_search
@@ -43,6 +46,7 @@ class MasterItemsController extends Controller
         }
         $data['item'] = $item;
         $data['method'] = $method;
+        $data['kategori_item'] = KategoriItem::all();
         return view('master_items.form.index', $data);
     }
 
@@ -54,6 +58,7 @@ class MasterItemsController extends Controller
 
     public function formSubmit(Request $request, $method, $id = 0)
     {
+       
         if ($method == 'new') {
             $data_item = new MasterItem;
             $kode = MasterItem::count('id');
@@ -71,14 +76,20 @@ class MasterItemsController extends Controller
         $data_item->kode = $kode;
         $data_item->supplier = $request->supplier;
         $data_item->jenis = $request->jenis;
-        $data_item->save();
 
+        if (!empty($request->file('upload-foto'))) {
+           $filename = $request->file('upload-foto')->storeAs('public',Str::uuid().".".$request->file("upload-foto")->extension() );
+           $data_item->foto = $filename??"";
+        }
+        $cekDatainsert=$data_item->save();
         return redirect('master-items');
     }
 
     public function delete($id)
     {
+        $getIdFoto=MasterItem::find($id,["foto"])->toArray();
         MasterItem::find($id)->delete();
+        Storage::delete($getIdFoto); 
         return redirect('master-items');
     }
 
